@@ -1,10 +1,17 @@
-K-D Tree is one of my favorite data structure. I first implemented K-D Tree in one of my course project. After witnessing how K-D Tree reduced my project's algorithm run time from over 10 seconds to literally half second, I was absolutely amazed by the performance enhancement. Therefore, K-D Tree became special and meaningful to me, because it led me to understand the beauty and magic of data structure.
+# K-D Tree Visualizer
 
-# To access the visualizer
-https://xuqianzhi.github.io/K-DTree-Visualizer/
+How can a map find the nearest place without measuring the distance to every point? This React project illustrates a nearest-neighbor search around UC Berkeley.
 
-# Description
-This visualizer is built on top of Google Maps for a better user experience. You will be presented the searching process near UC Berkeley among locations of your choice.
+> **Map status** — The [hosted visualizer](https://xuqianzhi.github.io/K-DTree-Visualizer/) currently shows a Google Maps loading error. The interactive map depends on the Google Maps JavaScript API. You can still follow the search in the source below.
 
-# API Usage
-Maps Javascript API
+## How the search works
+
+1. Partition the points by alternating between horizontal and vertical coordinates.
+2. Follow the branches toward the query point and keep track of the closest candidate found so far.
+3. On the way back up, check whether the other side of a split could contain a closer point. If it cannot, skip that branch.
+
+## Read the code
+
+- [K-D tree and search](src/Model/KDTree.js) — start at `performNearestSearching` to see how the search visits nodes.
+- [Visualization controller](src/Controller/NeighborFindingVisualizer.jsx) — follow the steps from a selected location to the visual explanation.
+- [Map component](src/Controller/Map.jsx) — see how the geographic view connects to the interface.
